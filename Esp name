@@ -1,0 +1,43 @@
+-- ESP Name Separado
+local function ESP_Name(on)
+    local espName = "BEDOLHUB_ESP_NAME"
+    
+    if on then
+        -- Ativar ESP Name
+        for _,plr in pairs(game:GetService("Players"):GetPlayers()) do
+            if plr ~= game:GetService("Players").LocalPlayer and plr.Character then
+                local head = plr.Character:FindFirstChild("Head")
+                if head and not head:FindFirstChild(espName) then
+                    local bill = Instance.new("BillboardGui", head)
+                    bill.Name = espName
+                    bill.Size = UDim2.new(0,80,0,22)
+                    bill.Adornee = head
+                    bill.AlwaysOnTop = true
+                    bill.StudsOffset = Vector3.new(0,2,0)
+                    
+                    local txt = Instance.new("TextLabel", bill)
+                    txt.BackgroundTransparency = 1
+                    txt.Size = UDim2.new(1,0,1,0)
+                    txt.Text = plr.DisplayName or plr.Name
+                    txt.TextColor3 = Color3.fromRGB(30,255,0)
+                    txt.TextStrokeTransparency = 0.5
+                    txt.TextScaled = true
+                    txt.Font = Enum.Font.Arcade
+                end
+            end
+        end
+    else
+        -- Desativar ESP Name
+        for _,plr in pairs(game:GetService("Players"):GetPlayers()) do
+            if plr.Character then
+                local head = plr.Character:FindFirstChild("Head")
+                if head then
+                    local bill = head:FindFirstChild(espName)
+                    if bill then bill:Destroy() end
+                end
+            end
+        end
+    end
+end
+
+return ESP_Name
